@@ -224,6 +224,20 @@ small,
   display: block;
   text-align: center;
 }
+.sheet-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 12px;
+  color: #555;
+}
+.sheet .sheet-qr {
+  width: 52px;
+  height: 52px;
+  flex: none;
+}
 .bingo {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -522,6 +536,14 @@ footer div {
   }
   .sheet svg {
     max-height: 190mm;
+  }
+  .sheet-footer {
+    margin-top: 6mm;
+    font-size: 9pt;
+  }
+  .sheet .sheet-qr {
+    width: 16mm;
+    height: 16mm;
   }
   .wordgrid {
     font-size: 24px;

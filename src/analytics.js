@@ -74,6 +74,21 @@ if (typeof document !== "undefined") {
         ad_personalization: "denied",
       });
   });
+  // Only counts, kinds and booleans ever leave the page — never titles or words.
+  function activityParams() {
+    const preview = document.querySelector("#preview");
+    const type = preview?.dataset.activityType;
+    const copies = Number(preview?.dataset.copies);
+    return {
+      ...( ["bingo", "maze", "words", "math"].includes(type)
+        ? { activity_type: type }
+        : {}),
+      ...(Number.isInteger(copies) && copies >= 1 && copies <= 12
+        ? { copies }
+        : {}),
+      answers_shown: preview?.dataset.answersShown === "true",
+    };
+  }
   document.addEventListener("click", (e) => {
     if (choice !== "granted" || !loaded) return;
     if (e.target.closest("[data-discovery-link]")) send("event", "select_discovery", { page_location: safePage(location.href), language: document.documentElement.lang });
@@ -84,6 +99,7 @@ if (typeof document !== "undefined") {
       download: "download_svg",
       share: "share_result",
       next: "quiz_next",
+      solution: "toggle_answers",
     };
     const event =
       actions[b.id] ||
@@ -96,6 +112,12 @@ if (typeof document !== "undefined") {
       send("event", event, {
         page_location: safePage(location.href),
         language: document.documentElement.lang,
+        ...(event === "print_activity" || event === "toggle_answers"
+          ? activityParams()
+          : {}),
+        ...(event === "select_activity"
+          ? { activity_type: b.dataset.mode }
+          : {}),
       });
   });
   document.addEventListener("submit", (e) => {

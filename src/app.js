@@ -1,6 +1,7 @@
 import { mathActivities, mathWorksheet } from "./math.js";
 import { t, locale, country, preset } from "./i18n.js";
 import { bingo, maze, wordsearch } from "./logic.js";
+import { printQrSvg } from "./qr.js";
 const $ = (s) => document.querySelector(s),
   preview = $("#preview"),
   status = $("#status");
@@ -89,9 +90,12 @@ function draw() {
           w.words.join(" · ") +
           "</p>";
       }
-      html += `<article class="sheet"><small>DENNY PRINT / ${t({ bingo: "Bingo", maze: "Maze", words: "Word search", math: "Math" }[mode])} ${answers && mode !== "bingo" ? "· " + t("ANSWER SHEET") : ""}</small><h2>${title}</h2>${content}<small>${t("Edition {n}", { n: seed + c })} · print.iamdenny.com</small></article>`;
+      html += `<article class="sheet"><small>DENNY PRINT / ${t({ bingo: "Bingo", maze: "Maze", words: "Word search", math: "Math" }[mode])} ${answers && mode !== "bingo" ? "· " + t("ANSWER SHEET") : ""}</small><h2>${title}</h2>${content}<div class="sheet-footer">${printQrSvg}<span>${t("Edition {n}", { n: seed + c })} · print.iamdenny.com</span></div></article>`;
     }
     preview.innerHTML = html;
+    preview.dataset.activityType = mode;
+    preview.dataset.copies = String(count);
+    preview.dataset.answersShown = String(answers && mode !== "bingo");
     status.textContent = t("{n} sheets ready.", { n: count });
     $("#print").disabled = false;
     return true;
