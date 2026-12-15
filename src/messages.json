@@ -989,23 +989,23 @@
     "ja": "{theme}迷路・{size} × {size}",
     "es": "Laberinto {theme} · {size} × {size}"
   },
-  "Ready-made vocabulary for a {theme} activity. Edit the words, choose an edition and print a different card for each player.": {
-    "en": "Ready-made vocabulary for a {theme} activity. Edit the words, choose an edition and print a different card for each player.",
-    "ko": "{theme} 주제의 단어가 준비돼 있습니다. 단어를 수정하고 생성 번호를 골라 참가자마다 다른 카드를 인쇄하세요.",
-    "ja": "{theme}をテーマにした単語を用意しました。単語と作成番号を選び、参加者ごとに違うカードを印刷できます。",
-    "es": "Vocabulario listo para una actividad de {theme}. Edita las palabras, elige una edición e imprime una tarjeta distinta para cada jugador."
+  "Make {theme} bingo cards for free: edit the ready-made words, choose an edition and print a different A4 card for each player, or save as PDF. No account needed.": {
+    "en": "Make {theme} bingo cards for free: edit the ready-made words, choose an edition and print a different A4 card for each player, or save as PDF. No account needed.",
+    "ko": "{theme} 빙고판 만들기: 준비된 단어를 수정하고 생성 번호를 골라 참가자마다 다른 빙고판을 A4로 인쇄하거나 PDF로 저장하세요. 무료이며 가입이 필요 없습니다.",
+    "ja": "{theme}のビンゴカードを無料で作成。用意した単語を編集し、作成番号を選んで参加者ごとに違うA4カードを印刷またはPDF保存できます。登録不要です。",
+    "es": "Crea cartones de bingo de {theme} gratis: edita las palabras, elige una edición e imprime un cartón A4 distinto para cada jugador o guárdalo en PDF. Sin cuenta."
   },
-  "Find the {n} English words from the {theme} list in a 12 × 12 grid. Words run right, down or diagonally down-right. An answer sheet is included.": {
-    "en": "Find the {n} English words from the {theme} list in a 12 × 12 grid. Words run right, down or diagonally down-right. An answer sheet is included.",
-    "ko": "12 × 12 격자에서 {theme} 주제의 영어 단어 {n}개를 찾으세요. 단어는 오른쪽·아래·오른쪽 아래 대각선으로 배치됩니다. 정답지도 만들 수 있습니다.",
-    "ja": "12 × 12のマスから{theme}の英単語{n}個を探しましょう。右、下、右下に並びます。解答も表示できます。",
-    "es": "Encuentra {n} palabras en inglés sobre {theme} en una cuadrícula de 12 × 12. Van a la derecha, abajo o en diagonal abajo-derecha. Incluye respuestas."
+  "Free {theme} English word search: find the {n} words in a 12 × 12 grid, then print the answer key separately. Words run right, down or diagonally down-right. A4 and PDF friendly.": {
+    "en": "Free {theme} English word search: find the {n} words in a 12 × 12 grid, then print the answer key separately. Words run right, down or diagonally down-right. A4 and PDF friendly.",
+    "ko": "{theme} 영어 단어찾기 활동지를 무료로 인쇄하세요. 12 × 12 격자에서 영어 단어 {n}개를 찾고 정답지는 따로 인쇄할 수 있습니다. 단어는 가로, 세로, 대각선으로 놓입니다. A4 인쇄와 PDF 저장에 맞췄습니다.",
+    "ja": "{theme}の英単語探しを無料で印刷。12 × 12のマスから英単語{n}個を探し、解答は別に印刷できます。単語は右・下・右下方向に並びます。A4印刷とPDF保存に対応。",
+    "es": "Sopa de letras en inglés de {theme} gratis: encuentra las {n} palabras en una cuadrícula de 12 × 12 e imprime la clave de respuestas por separado. Las palabras van a la derecha, hacia abajo o en diagonal. Lista para A4 y PDF."
   },
-  "This maze has {size} × {size} cells and one route from top to bottom. Change the edition to make another puzzle of the same size.": {
-    "en": "This maze has {size} × {size} cells and one route from top to bottom. Change the edition to make another puzzle of the same size.",
-    "ko": "{size} × {size}칸 미로에는 위에서 아래로 이어지는 경로가 하나 있습니다. 생성 번호를 바꾸면 같은 크기의 새 미로를 만듭니다.",
-    "ja": "{size} × {size}マスの迷路には上から下への道が1つあります。作成番号を変えると同じサイズの別の迷路になります。",
-    "es": "Este laberinto tiene {size} × {size} celdas y una ruta de arriba abajo. Cambia la edición para crear otro del mismo tamaño."
+  "Free printable {size} × {size} maze with one route from top to bottom and a separate answer view. Change the edition to make another puzzle of the same size; print on A4 or save as PDF.": {
+    "en": "Free printable {size} × {size} maze with one route from top to bottom and a separate answer view. Change the edition to make another puzzle of the same size; print on A4 or save as PDF.",
+    "ko": "{size} × {size} 미로 찾기 활동지를 무료로 인쇄하세요. 위에서 아래로 이어지는 길은 하나이며 정답은 따로 확인할 수 있습니다. 판 번호를 바꾸면 같은 크기의 새 미로가 됩니다. A4 인쇄와 PDF 저장을 지원합니다.",
+    "ja": "{size} × {size}の迷路プリントを無料で印刷。上から下への道は1つで、解答は別に確認できます。版を変えると同じ大きさの新しい迷路になります。A4印刷とPDF保存に対応。",
+    "es": "Laberinto imprimible gratuito de {size} × {size} con una sola ruta de arriba abajo y la solución por separado. Cambia la edición para otro laberinto del mismo tamaño; imprime en A4 o guarda en PDF."
   },
   "Choose a title and 1–12 sheets. Each sheet uses the next edition number. Print the puzzle first, then reveal the answers for a separate teaching copy.": {
     "en": "Choose a title and 1–12 sheets. Each sheet uses the next edition number. Print the puzzle first, then reveal the answers for a separate teaching copy.",
@@ -1097,11 +1097,11 @@
     "ja": "Denny Limによる独立サービスです。登録不要でブラウザー上で動きます。コードと課題管理は公開されているため、個人情報は書き込まないでください。",
     "es": "Herramientas independientes de Denny Lim, sin cuenta y ejecutadas en tu navegador. El código y las incidencias son públicos; no incluyas información privada."
   },
-  "Guides describe implemented behavior. Comparisons cite measurement definitions and sources. Localized pages keep the same underlying data and functionality. Corrections are welcome through the repository.": {
-    "en": "Guides describe implemented behavior. Comparisons cite measurement definitions and sources. Localized pages keep the same underlying data and functionality. Corrections are welcome through the repository.",
-    "ko": "가이드는 실제 기능을 설명합니다. 비교에는 측정 정의와 출처를 표시합니다. 언어별 페이지는 같은 데이터와 기능을 사용합니다. 오류는 저장소에 제보해 주세요.",
-    "ja": "ガイドは実装済みの動作を説明します。比較には測定定義と出典を記載し、各言語で同じデータと機能を使います。訂正はリポジトリへお願いします。",
-    "es": "Las guías describen funciones reales. Las comparaciones citan definiciones y fuentes. Cada idioma usa los mismos datos y funciones. Puedes proponer correcciones en el repositorio."
+  "Guides describe how each printable actually works. Bingo, word search, maze and math sheets are generated in your browser, and answer keys print separately from the question sheet. Localized pages keep the same activities and functionality. Corrections are welcome through the repository.": {
+    "en": "Guides describe how each printable actually works. Bingo, word search, maze and math sheets are generated in your browser, and answer keys print separately from the question sheet. Localized pages keep the same activities and functionality. Corrections are welcome through the repository.",
+    "ko": "가이드는 각 활동지가 실제로 어떻게 만들어지는지 설명합니다. 빙고판, 단어찾기, 미로와 수학 문제지는 브라우저에서 생성되며 정답지는 문제지와 따로 인쇄할 수 있습니다. 언어별 페이지는 같은 활동과 기능을 사용합니다. 오류는 저장소에 제보해 주세요.",
+    "ja": "ガイドは各プリントの実際の仕組みを説明します。ビンゴ、単語探し、迷路、算数プリントはブラウザで生成され、解答は問題と別に印刷できます。各言語で同じ活動と機能を使います。訂正はリポジトリへお願いします。",
+    "es": "Las guías describen cómo funciona cada ficha. El bingo, la sopa de letras, el laberinto y las matemáticas se generan en tu navegador, y las respuestas se imprimen por separado. Cada idioma usa las mismas actividades y funciones. Puedes proponer correcciones en el repositorio."
   },
   "Your input and progress": {
     "en": "Your input and progress",
@@ -1463,17 +1463,11 @@
     "ja": "答え",
     "es": "Respuesta"
   },
-  "{name} · printable math worksheet": {
-    "en": "{name} · printable math worksheet",
-    "ko": "{name} · 인쇄용 수학 활동지",
-    "ja": "{name} · 印刷用算数プリント",
-    "es": "{name} · ficha imprimible"
-  },
-  "{name}: 24 distinct exercises with a separate answer view. Change the edition, print up to 12 sheets and share the settings.": {
-    "en": "{name}: 24 distinct exercises with a separate answer view. Change the edition, print up to 12 sheets and share the settings.",
-    "ko": "{name}: 서로 다른 24문제와 정답 보기를 제공합니다. 판을 바꾸고 최대 12장을 인쇄하거나 설정을 공유하세요.",
-    "ja": "{name}：異なる24問と答え表示。版を変えて最大12枚を印刷し、設定を共有できます。",
-    "es": "{name}: 24 ejercicios diferentes con respuestas separadas. Cambia la edición, imprime hasta 12 hojas y comparte la configuración."
+  "{name}: a printable math worksheet with 24 distinct exercises and a separate answer key. Change the edition for a new sheet, print up to 12 copies on A4 or save as PDF.": {
+    "en": "{name}: a printable math worksheet with 24 distinct exercises and a separate answer key. Change the edition for a new sheet, print up to 12 copies on A4 or save as PDF.",
+    "ko": "{name} 초등 수학 문제지 24문제와 정답지를 무료로 인쇄하세요. 판 번호를 바꾸면 새 문제지가 되고, A4로 최대 12장까지 인쇄하거나 PDF로 저장할 수 있습니다.",
+    "ja": "{name}：異なる24問と解答付きの算数プリントを無料で印刷。版を変えると新しい問題になり、A4で最大12枚まで印刷またはPDF保存できます。",
+    "es": "{name}: ficha de matemáticas imprimible con 24 ejercicios distintos y clave de respuestas separada. Cambia la edición para una hoja nueva e imprime hasta 12 copias en A4 o guarda en PDF."
   },
   "Print the question sheet before revealing answers. A new edition changes the exercise selection and order, while keeping the same learning goal.": {
     "en": "Print the question sheet before revealing answers. A new edition changes the exercise selection and order, while keeping the same learning goal.",
@@ -2764,5 +2758,101 @@
     "ko": "Denny의 다른 서비스",
     "ja": "Dennyの他のサービス",
     "es": "Más de Denny"
+  },
+  "{theme} bingo card maker · free printable A4 PDF": {
+    "en": "{theme} bingo card maker · free printable A4 PDF",
+    "ko": "{theme} 빙고판 만들기 · A4 PDF 무료 인쇄",
+    "ja": "{theme}のビンゴカード作成・A4無料印刷",
+    "es": "Bingo de {theme} para imprimir gratis en A4"
+  },
+  "{theme} English word search · free printable with answer key": {
+    "en": "{theme} English word search · free printable with answer key",
+    "ko": "{theme} 영어 단어찾기 활동지 · 정답지 포함 무료 인쇄",
+    "ja": "{theme}の英単語探し・解答付き無料印刷",
+    "es": "Sopa de letras en inglés de {theme} con respuestas"
+  },
+  "{name} · printable math worksheet with answer key": {
+    "en": "{name} · printable math worksheet with answer key",
+    "ko": "{name} 초등 수학 문제지 · 정답지 포함 무료 인쇄",
+    "ja": "{name} · 解答付き算数プリント無料印刷",
+    "es": "{name} · ficha de matemáticas con respuestas"
+  },
+  "{theme} printable maze · {size} × {size} with answer key": {
+    "en": "{theme} printable maze · {size} × {size} with answer key",
+    "ko": "{theme} 미로 찾기 활동지 · {size} × {size} 정답지 포함",
+    "ja": "{theme}の迷路プリント・{size} × {size} 解答付き",
+    "es": "Laberinto {theme} para imprimir · {size} × {size} con solución"
+  },
+  "Print a different {theme} bingo card for every player: the same 24 words are shuffled on each sheet, and the center square is free. Edit any word before printing, choose how many sheets you need, then print on A4 or save the set as a PDF for later.": {
+    "en": "Print a different {theme} bingo card for every player: the same 24 words are shuffled on each sheet, and the center square is free. Edit any word before printing, choose how many sheets you need, then print on A4 or save the set as a PDF for later.",
+    "ko": "참가자마다 다른 {theme} 빙고판을 인쇄하세요. 같은 단어 24개가 장마다 다르게 섞이고 가운데 칸은 프리입니다. 인쇄 전에 단어를 바꾸고 장수를 정한 뒤 A4로 인쇄하거나 PDF로 저장해 두세요.",
+    "ja": "参加者ごとに違う{theme}のビンゴカードを印刷しましょう。同じ24語がシートごとに混ざり、真ん中はフリーです。印刷前に単語を変え、枚数を選んでA4印刷またはPDF保存してください。",
+    "es": "Imprime un cartón de bingo de {theme} distinto para cada jugador: las mismas 24 palabras se mezclan en cada hoja y la casilla central es libre. Edita las palabras, elige las hojas e imprime en A4 o guarda el set en PDF."
+  },
+  "This {theme} word search hides {n} English words in a 12 × 12 grid. Print the puzzle first, and use Show answers only when you print the teacher's answer key.": {
+    "en": "This {theme} word search hides {n} English words in a 12 × 12 grid. Print the puzzle first, and use Show answers only when you print the teacher's answer key.",
+    "ko": "이 {theme} 영어 단어찾기에는 12 × 12 격자에 영어 단어 {n}개가 숨어 있습니다. 먼저 문제지를 인쇄하고, 정답 보기는 교사용 정답지를 인쇄할 때만 켜세요.",
+    "ja": "この{theme}の英単語探しでは、12 × 12のマスに英単語{n}個が隠れています。まず問題を印刷し、答え表示は教師用の解答を印刷するときだけ使いましょう。",
+    "es": "Esta sopa de letras de {theme} esconde {n} palabras en inglés en una cuadrícula de 12 × 12. Imprime primero el puzzle y usa Mostrar respuestas solo para la clave del docente."
+  },
+  "A {name} worksheet for pencil-and-paper practice: 24 exercises on one sheet, with the answer key kept separate so learners cannot peek. A new edition number makes a fresh set with the same learning goal, which makes it easy to print a week's worth at once.": {
+    "en": "A {name} worksheet for pencil-and-paper practice: 24 exercises on one sheet, with the answer key kept separate so learners cannot peek. A new edition number makes a fresh set with the same learning goal, which makes it easy to print a week's worth at once.",
+    "ko": "연필로 풀기 좋은 {name} 초등 수학 문제지입니다. 한 장에 24문제가 있고 정답지는 따로 있어 미리 볼 수 없습니다. 판 번호만 바꾸면 같은 학습 목표의 새 문제지가 되어 일주일치를 한 번에 인쇄하기 좋습니다.",
+    "ja": "鉛筆で解く{name}の算数プリントです。1枚に24問、解答は別なので先に見られません。版番号を変えると同じ学習目標の新しい問題になり、1週間分をまとめて印刷できます。",
+    "es": "Una ficha de {name} para practicar con lápiz y papel: 24 ejercicios en una hoja, con la clave de respuestas separada. Un nuevo número de edición crea un set nuevo con el mismo objetivo, ideal para imprimir la semana de una vez."
+  },
+  "One route leads from the entrance at the top to the exit at the bottom. Print the maze first; reveal the answer path only for the copy you keep.": {
+    "en": "One route leads from the entrance at the top to the exit at the bottom. Print the maze first; reveal the answer path only for the copy you keep.",
+    "ko": "위쪽 입구에서 아래쪽 출구까지 이어지는 길은 하나입니다. 먼저 미로 문제지를 인쇄하고, 정답 경로는 보관용 사본에만 표시하세요.",
+    "ja": "上の入口から下の出口へ続く道は1つです。まず迷路を印刷し、解答の道は手元に残すコピーにだけ表示しましょう。",
+    "es": "Una sola ruta lleva de la entrada superior a la salida inferior. Imprime primero el laberinto y muestra el camino de la solución solo en tu copia."
+  },
+  "Season packs": {
+    "en": "Season packs",
+    "ko": "시즌 활동지 팩",
+    "ja": "季節のプリント",
+    "es": "Packs de temporada"
+  },
+  "This season": {
+    "en": "This season",
+    "ko": "지금 시즌",
+    "ja": "今の季節",
+    "es": "Esta temporada"
+  },
+  "Open the pack →": {
+    "en": "Open the pack →",
+    "ko": "팩 열기 →",
+    "ja": "パックを開く →",
+    "es": "Abrir el pack →"
+  },
+  "{name} bingo": {
+    "en": "{name} bingo",
+    "ko": "{name} 빙고",
+    "ja": "{name}ビンゴ",
+    "es": "Bingo de {name}"
+  },
+  "In this pack": {
+    "en": "In this pack",
+    "ko": "팩 구성",
+    "ja": "パックの内容",
+    "es": "En este pack"
+  },
+  "More season packs": {
+    "en": "More season packs",
+    "ko": "다른 시즌 팩",
+    "ja": "ほかの季節のパック",
+    "es": "Más packs de temporada"
+  },
+  "Make a different card for each player right on this page — edit the words, choose the sheets, print on A4 or save as PDF.": {
+    "en": "Make a different card for each player right on this page — edit the words, choose the sheets, print on A4 or save as PDF.",
+    "ko": "이 페이지에서 바로 참가자마다 다른 빙고판을 만드세요. 단어를 수정하고 장수를 정해 A4로 인쇄하거나 PDF로 저장할 수 있습니다.",
+    "ja": "このページで参加者ごとに違うカードを作成。単語を編集し、枚数を選んでA4印刷またはPDF保存できます。",
+    "es": "Crea un cartón distinto para cada jugador en esta página: edita las palabras, elige las hojas e imprime en A4 o guarda en PDF."
+  },
+  "Find {n} English words from this pack in a 12 × 12 grid, with a separate answer key.": {
+    "en": "Find {n} English words from this pack in a 12 × 12 grid, with a separate answer key.",
+    "ko": "이 팩의 영어 단어 {n}개를 12 × 12 격자에서 찾으세요. 정답지는 따로 인쇄할 수 있습니다.",
+    "ja": "このパックの英単語{n}個を12 × 12のマスから探しましょう。解答は別に印刷できます。",
+    "es": "Encuentra {n} palabras en inglés de este pack en una cuadrícula de 12 × 12, con la clave de respuestas por separado."
   }
 }

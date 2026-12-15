@@ -928,3 +928,10 @@ footer { flex-wrap: wrap; }
   padding-top: 12px;
 }
 .denny-services span { font-weight: 700; }
+
+/* Seasonal packs on the home page; the current season is promoted first. */
+.season-banner { margin-block: 2rem; }
+.season-card { border: 1px solid #d9ded6; border-radius: 18px; padding: 20px; }
+.season-card.is-current { border-color: #216d58; background: #e7efe7; }
+.season-now { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #216d58; }
+.season-card h3 { margin-top: 0; }

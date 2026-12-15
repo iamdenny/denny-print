@@ -128,7 +128,7 @@ document.querySelectorAll("[data-mode]").forEach((b) =>
       mode === "words"
         ? preset.mode === "words"
           ? original
-          : wordPreset
+          : preset.wordSearchWords?.join("\n") || wordPreset
         : preset.mode === "words"
           ? preset.bingoWords.join("\n")
           : original;
@@ -180,7 +180,8 @@ if(mathActivities.some(a=>a.id===params.get("math"))) $("#math-activity").value=
 if (["bingo", "maze", "words", "math"].includes(params.get("mode")))
   setMode(params.get("mode"));
 else setMode(preset.mode || "bingo");
-if (mode === "words" && preset.mode !== "words") $("#words").value = wordPreset;
+if (mode === "words" && preset.mode !== "words")
+  $("#words").value = preset.wordSearchWords?.join("\n") || wordPreset;
 if (["10", "14", "20"].includes(params.get("size")))
   $("#size").value = params.get("size");
 for (const key of ["title", "words", "seed", "count"])

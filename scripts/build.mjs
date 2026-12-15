@@ -6,6 +6,8 @@ import { services, destination, artwork } from "../src/service-promo.js";
 import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { tool, esc, json } from "./views.mjs";
+import { seasons, seasonWordSearchWords } from "../src/seasons.js";
+import { currentSeasonId } from "../src/season-window.js";
 const read = async (p) => JSON.parse(await readFile(p, "utf8"));
 const s = await read("site.json"),
   growth = await read("growth.json"),
@@ -100,49 +102,86 @@ function catalog(lang) {
           mode === "bingo"
             ? th.words[lang]
             : [...new Set(th.words.en.map((x) => x.toUpperCase().replace(/[^A-Z]/g, "")))].filter(x => x.length >= 2 && x.length <= 12).slice(0, 10);
-        const title = t(
+        // Page titles carry the search phrasing (e.g. Korean "빙고판 만들기
+        // A4 PDF"); the shorter sheet title is what prints on the activity.
+        const sheetTitle = t(
           mode === "bingo"
             ? "{theme} bingo cards"
             : "{theme} English word search",
           { theme: t(th.name) },
         );
+        const title = t(
+          mode === "bingo"
+            ? "{theme} bingo card maker · free printable A4 PDF"
+            : "{theme} English word search · free printable with answer key",
+          { theme: t(th.name) },
+        );
         const desc = t(
           mode === "bingo"
-            ? "Ready-made vocabulary for a {theme} activity. Edit the words, choose an edition and print a different card for each player."
-            : "Find the {n} English words from the {theme} list in a 12 × 12 grid. Words run right, down or diagonally down-right. An answer sheet is included.",
+            ? "Make {theme} bingo cards for free: edit the ready-made words, choose an edition and print a different A4 card for each player, or save as PDF. No account needed."
+            : "Free {theme} English word search: find the {n} words in a 12 × 12 grid, then print the answer key separately. Words run right, down or diagonally down-right. A4 and PDF friendly.",
+          { theme: t(th.name), n: words.length },
+        );
+        const intro = t(
+          mode === "bingo"
+            ? "Print a different {theme} bingo card for every player: the same 24 words are shuffled on each sheet, and the center square is free. Edit any word before printing, choose how many sheets you need, then print on A4 or save the set as a PDF for later."
+            : "This {theme} word search hides {n} English words in a 12 × 12 grid. Print the puzzle first, and use Show answers only when you print the teacher's answer key.",
           { theme: t(th.name), n: words.length },
         );
         out.push({
           path: `${mode === "bingo" ? "bingo" : "word-search"}/${th.id}/`,
           title,
           desc,
-          preset: { mode, words, title, bingoWords: th.words[lang] },
-          body: `<h2>${t("Word list")}</h2><ul class="word-catalog">${words.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><h2>${t("How it works")}</h2><p>${t(printHow)}</p><p>${mode === "bingo" ? t(bingoHow) : t("Bingo needs 24 unique words. Word search uses 3–12 words, A–Z only, up to 12 letters each.")}</p>`,
+          preset: {
+            mode,
+            words,
+            title: sheetTitle,
+            bingoWords: th.words[lang],
+            wordSearchWords: [
+              ...new Set(
+                th.words.en.map((x) =>
+                  x.toUpperCase().replace(/[^A-Z]/g, ""),
+                ),
+              ),
+            ]
+              .filter((x) => x.length >= 2 && x.length <= 12)
+              .slice(0, 10),
+          },
+          body: `<p>${esc(intro)}</p><h2>${t("Word list")}</h2><ul class="word-catalog">${words.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><h2>${t("How it works")}</h2><p>${t(printHow)}</p><p>${mode === "bingo" ? t(bingoHow) : t("Bingo needs 24 unique words. Word search uses 3–12 words, A–Z only, up to 12 letters each.")}</p>`,
         });
       }
     for (const activity of mathActivities) {
       const index=langs.indexOf(lang), name=activity.title[index];
-      const title=t("{name} · printable math worksheet",{name});
-      const desc=t("{name}: 24 distinct exercises with a separate answer view. Change the edition, print up to 12 sheets and share the settings.",{name});
+      const title=t("{name} · printable math worksheet with answer key",{name});
+      const desc=t("{name}: a printable math worksheet with 24 distinct exercises and a separate answer key. Change the edition for a new sheet, print up to 12 copies on A4 or save as PDF.",{name});
       const sample=mathWorksheet(activity.id,1).slice(0,6);
       out.push({path:`math/${activity.id}/`,title,desc,
-        preset:{mode:"math",mathId:activity.id,title,words:themes[0].words[lang]},
-        body:`<h2>${t("Learning goal")}</h2><p>${esc(activity.how[index])}</p><h2>${t("Sample exercises")}</h2><ol>${sample.map(q=>`<li>${esc(q.prompt)} <strong>${t("Answer")}: ${esc(q.answer)}</strong></li>`).join("")}</ol><h2>${t("How it works")}</h2><p>${t(printHow)}</p><p>${t("Print the question sheet before revealing answers. A new edition changes the exercise selection and order, while keeping the same learning goal.")}</p>`});
+        preset:{mode:"math",mathId:activity.id,title:name,words:themes[0].words[lang]},
+        body:`<p>${esc(t("A {name} worksheet for pencil-and-paper practice: 24 exercises on one sheet, with the answer key kept separate so learners cannot peek. A new edition number makes a fresh set with the same learning goal, which makes it easy to print a week's worth at once.",{name}))}</p><h2>${t("Learning goal")}</h2><p>${esc(activity.how[index])}</p><h2>${t("Sample exercises")}</h2><ol>${sample.map(q=>`<li>${esc(q.prompt)} <strong>${t("Answer")}: ${esc(q.answer)}</strong></li>`).join("")}</ol><h2>${t("How it works")}</h2><p>${t(printHow)}</p><p>${t("Print the question sheet before revealing answers. A new edition changes the exercise selection and order, while keeping the same learning goal.")}</p>`});
     }
     for (const [i, size] of [10, 14, 20].entries()) {
-      const title = t("{theme} maze · {size} × {size}", {
+      const sheetTitle = t("{theme} maze · {size} × {size}", {
         theme: t(["Easy", "Medium", "Challenging"][i]),
         size,
       });
+      const title = t(
+        "{theme} printable maze · {size} × {size} with answer key",
+        { theme: t(["Easy", "Medium", "Challenging"][i]), size },
+      );
       out.push({
         path: `maze/${["easy", "medium", "challenging"][i]}/`,
         title,
         desc: t(
-          "This maze has {size} × {size} cells and one route from top to bottom. Change the edition to make another puzzle of the same size.",
+          "Free printable {size} × {size} maze with one route from top to bottom and a separate answer view. Change the edition to make another puzzle of the same size; print on A4 or save as PDF.",
           { size },
         ),
-        preset: { mode: "maze", size, title, words: themes[0].words[lang] },
-        body: `<h2>${t("How it works")}</h2><p>${t(printHow)}</p><p>${t("Start at the opening at the top. Find the exit at the bottom.")}</p>`,
+        preset: {
+          mode: "maze",
+          size,
+          title: sheetTitle,
+          words: themes[0].words[lang],
+        },
+        body: `<p>${t("One route leads from the entrance at the top to the exit at the bottom. Print the maze first; reveal the answer path only for the copy you keep.")}</p><h2>${t("How it works")}</h2><p>${t(printHow)}</p><p>${t("Start at the opening at the top. Find the exit at the bottom.")}</p>`,
       });
     }
   }
@@ -285,6 +324,84 @@ async function emit(
   );
   pages.push({ lang, path, title, url: url(lang, path), alternates });
 }
+// Season packs are landing pages over the existing catalog, not catalog
+// activities themselves, so the activity count and manifest stay unchanged.
+function seasonBanner(lang) {
+  const t = trans(lang),
+    i = langs.indexOf(lang),
+    current = currentSeasonId(seasons),
+    ordered = [...seasons].sort(
+      (a, b) => (b.id === current) - (a.id === current),
+    );
+  return `<section class="season-banner no-print" data-season-banner aria-label="${esc(t("Season packs"))}"><h2>${t("Season packs")}</h2><div class="catalog-grid">${ordered
+    .map(
+      (season) =>
+        `<article class="card season-card${season.id === current ? " is-current" : ""}" data-season-windows="${esc(JSON.stringify(season.windows))}"><p class="season-now" data-season-current-label${season.id === current ? "" : " hidden"}>${t("This season")}</p><h3><a href="${local(lang, `seasons/${season.id}/`)}">${esc(season.title[i])}</a></h3><p>${esc(season.desc[i])}</p><p><a href="${local(lang, `seasons/${season.id}/`)}">${t("Open the pack →")}</a></p></article>`,
+    )
+    .join("")}</div></section><script type="module" src="/season-banner.js"></script>`;
+}
+function seasonContent(lang, season, items, cards) {
+  const t = trans(lang),
+    i = langs.indexOf(lang),
+    sheetTitle = t("{name} bingo", { name: season.name[i] }),
+    wsWords = seasonWordSearchWords(season),
+    wsTitle = t("{theme} English word search", { theme: season.name[i] }),
+    wsHref =
+      local(lang) +
+      "#" +
+      new URLSearchParams({
+        mode: "words",
+        title: wsTitle,
+        words: wsWords.join("\n"),
+      }).toString(),
+    preset = {
+      mode: "bingo",
+      words: season.words[lang],
+      title: sheetTitle,
+      bingoWords: season.words[lang],
+      wordSearchWords: wsWords,
+    },
+    packCards = [
+      {
+        href: "#play",
+        title: sheetTitle,
+        desc: t(
+          "Make a different card for each player right on this page — edit the words, choose the sheets, print on A4 or save as PDF.",
+        ),
+      },
+      {
+        href: wsHref,
+        title: wsTitle,
+        desc: t(
+          "Find {n} English words from this pack in a 12 × 12 grid, with a separate answer key.",
+          { n: wsWords.length },
+        ),
+      },
+      ...season.activities
+        .map((path) => items.find((p) => p.path === path))
+        .filter(Boolean)
+        .map((p) => ({ href: local(lang, p.path), title: p.title, desc: p.desc })),
+    ],
+    otherSeasons = seasons.filter((other) => other.id !== season.id);
+  return {
+    preset,
+    html:
+      `<section class="hero"><p class="eyebrow">${t("Season packs")} · ${esc(season.name[i])}</p><h1>${esc(season.title[i])}</h1><p class="lead">${esc(season.desc[i])}</p></section>` +
+      tool(s.slug, t, preset) +
+      `<article class="info"><p>${esc(season.intro[i])}</p><h2>${t("In this pack")}</h2><div class="catalog-grid">${packCards
+        .map(
+          (card) =>
+            `<article class="card"><h3><a href="${esc(card.href)}">${esc(card.title)}</a></h3><p>${esc(card.desc)}</p></article>`,
+        )
+        .join("")}</div><h2>${t("Word list")}</h2><ul class="word-catalog">${season.words[lang].map((word) => `<li>${esc(word)}</li>`).join("")}</ul><h2>${t("How it works")}</h2><p>${t(printHow)}</p><p>${t(bingoHow)}</p><h2>${t("More season packs")}</h2>${cards(
+        otherSeasons.map((other) => ({
+          path: `seasons/${other.id}/`,
+          title: other.title[i],
+          desc: other.desc[i],
+        })),
+      )}</article>`,
+  };
+}
 for (const lang of langs) {
   const t = trans(lang),
     items = catalog(lang),
@@ -301,6 +418,7 @@ for (const lang of langs) {
     t(descKey),
     hero(t(titleKey), t(descKey)) +
       tool(s.slug, t, defaultPreset) +
+      (s.slug === "print" ? seasonBanner(lang) : "") +
       discovery(s.slug,lang,items,p=>local(lang,p.path)) +
       `<section class="info"><h2>${t("Popular activities")}</h2>${cards((featuredPaths[s.slug] || []).map((path) => items.find((p) => p.path === path)).filter(Boolean))}<p><a class="button" href="${local(lang, "activities/")}">${t("All activities")} (${items.length}) →</a></p></section>`,
     defaultPreset,
@@ -316,6 +434,18 @@ for (const lang of langs) {
         `<article class="info">${p.body}<p class="muted">${t("Updated 23 October 2026 · Denny Lim")}</p><h2>${t("Related activities")}</h2>${cards(related(items,p,6))}</article>`,
       p.preset,
     );
+  if (s.slug === "print")
+    for (const season of seasons) {
+      const { preset, html } = seasonContent(lang, season, items, cards);
+      await emit(
+        lang,
+        `seasons/${season.id}/`,
+        season.title[langs.indexOf(lang)],
+        season.desc[langs.indexOf(lang)],
+        html,
+        preset,
+      );
+    }
   await emit(
     lang,
     "activities/",
@@ -341,7 +471,7 @@ for (const lang of langs) {
     t("About these tools"),
     t(descKey),
     hero(t("About these tools"), t("Free tools. No account required.")) +
-      `<article class="info"><p>${t("Independent tools by Denny Lim. No account is required. Activities run in your browser. Source code and issue tracking are public; do not put private information in public issues.")}</p><p>${t("Guides describe implemented behavior. Comparisons cite measurement definitions and sources. Localized pages keep the same underlying data and functionality. Corrections are welcome through the repository.")}</p><a href="https://github.com/iamdenny/denny-${s.slug}/issues">GitHub Issues</a></article>`,
+      `<article class="info"><p>${t("Independent tools by Denny Lim. No account is required. Activities run in your browser. Source code and issue tracking are public; do not put private information in public issues.")}</p><p>${t("Guides describe how each printable actually works. Bingo, word search, maze and math sheets are generated in your browser, and answer keys print separately from the question sheet. Localized pages keep the same activities and functionality. Corrections are welcome through the repository.")}</p><a href="https://github.com/iamdenny/denny-${s.slug}/issues">GitHub Issues</a></article>`,
   );
   const privacy = [
     [
