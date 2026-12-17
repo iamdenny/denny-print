@@ -42,6 +42,46 @@ export const seasons = [
     ],
   },
   {
+    id: "winter-break",
+    // Korean winter break runs from late December through January, right
+    // after the Christmas pack window ends; listed before lunar-new-year
+    // so January shows the break pack and February the Seollal pack.
+    windows: [["12-27", "01-31"]],
+    name: ["Winter break", "겨울방학", "冬休み", "Vacaciones de invierno"],
+    title: [
+      "Winter break worksheets · free printable bingo & activities",
+      "겨울방학 활동지 무료 인쇄 · 빙고판·미로·수학 문제지",
+      "冬休みプリント無料印刷・ビンゴと迷路",
+      "Actividades de invierno para imprimir gratis",
+    ],
+    desc: [
+      "Free winter break printable pack: winter bingo cards, an English word search, mazes and math worksheets with answer keys for slow days at home. Print on A4 or save as PDF, no account needed.",
+      "겨울방학 활동지를 무료로 인쇄하세요. 겨울 빙고판 만들기, 영어 단어찾기, 미로와 정답지 있는 수학 문제지를 A4로 인쇄하거나 PDF로 저장할 수 있습니다. 등록은 필요 없습니다.",
+      "冬休みのプリントを無料で印刷。冬のビンゴ、英単語探し、迷路、解答付き算数プリントをA4印刷またはPDF保存できます。登録不要です。",
+      "Pack gratuito de vacaciones de invierno: bingo de invierno, sopa de letras en inglés, laberintos y fichas de matemáticas con respuestas. Imprime en A4 o guarda en PDF, sin cuenta.",
+    ],
+    intro: [
+      "For the long stretch between Christmas and the new term: a winter bingo the whole family can play, a word search for a quiet morning, and math worksheets with answer keys so kids can check their own work. Print a fresh card each day — the same 24 words shuffle into a different sheet every time.",
+      "크리스마스부터 새 학기까지 이어지는 긴 겨울방학에 쓰기 좋은 묶음입니다. 가족이 함께 하는 겨울 빙고, 조용한 아침에 좋은 영어 단어찾기, 스스로 채점할 수 있는 정답지 있는 수학 문제지를 모았습니다. 같은 단어 24개가 장마다 다르게 섞이니 매일 새 빙고판을 인쇄해 보세요.",
+      "クリスマスから新学期までの長い冬休みに。家族で遊べる冬のビンゴ、静かな朝の英単語探し、自分で丸つけできる解答付き算数プリントを用意しました。同じ24語が毎回違う並びになるので、毎日新しいカードを印刷できます。",
+      "Para las semanas entre Navidad y el nuevo trimestre: un bingo de invierno para toda la familia, una sopa de letras para una mañana tranquila y fichas de matemáticas con respuestas para corregirse solos. Las mismas 24 palabras se mezclan distinto en cada hoja.",
+    ],
+    words: {
+      en: ["snow", "sled", "mitten", "cocoa", "skating", "snowball", "icicle", "fireplace", "blanket", "winter", "frost", "ski", "snowman", "scarf", "gloves", "boots", "ice", "cold", "warm", "soup", "book", "puzzle", "holiday", "family"],
+      ko: ["눈", "썰매", "벙어리장갑", "핫초코", "스케이트", "눈싸움", "고드름", "벽난로", "담요", "겨울", "서리", "스키", "눈사람", "목도리", "장갑", "부츠", "얼음", "추위", "따뜻함", "수프", "책", "퍼즐", "방학", "가족"],
+      ja: ["雪", "そり", "ミトン", "ココア", "スケート", "雪合戦", "つらら", "暖炉", "毛布", "冬", "霜", "スキー", "雪だるま", "マフラー", "手袋", "ブーツ", "氷", "寒さ", "暖かさ", "スープ", "本", "パズル", "休み", "家族"],
+      es: ["nieve", "trineo", "mitón", "cacao", "patinaje", "bola de nieve", "carámbano", "chimenea", "manta", "invierno", "escarcha", "esquí", "muñeco de nieve", "bufanda", "guantes", "botas", "hielo", "frío", "calor", "sopa", "libro", "rompecabezas", "vacaciones", "familia"],
+    },
+    activities: [
+      "bingo/animals/",
+      "word-search/animals/",
+      "maze/medium/",
+      "maze/easy/",
+      "math/add-10/",
+      "math/subtract-10/",
+    ],
+  },
+  {
     id: "lunar-new-year",
     // Seollal moves with the lunar calendar (late Jan to mid Feb); the
     // window covers the usual preparation and holiday weeks.
