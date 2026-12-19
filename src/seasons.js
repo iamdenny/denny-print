@@ -82,6 +82,46 @@ export const seasons = [
     ],
   },
   {
+    id: "valentine",
+    // Valentine's Day classroom parties cluster in the week before Feb 14;
+    // listed before lunar-new-year so that week shows the Valentine pack,
+    // while Seollal keeps the rest of its wider window.
+    windows: [["02-07", "02-14"]],
+    name: ["Valentine's Day", "발렌타인데이", "バレンタイン", "San Valentín"],
+    title: [
+      "Valentine's Day worksheets · free printable bingo & activities",
+      "발렌타인데이 활동지 무료 인쇄 · 빙고판·하트 단어·수학 문제지",
+      "バレンタイン プリント無料印刷・ビンゴと算数",
+      "Actividades de San Valentín para imprimir gratis",
+    ],
+    desc: [
+      "Free Valentine's Day printable pack: heart bingo cards, an English word search, mazes and math worksheets with answer keys for classroom parties. Print on A4 or save as PDF, no account needed.",
+      "발렌타인데이 활동지를 무료로 인쇄하세요. 하트 빙고판 만들기, 영어 단어찾기, 미로와 정답지 있는 수학 문제지를 A4로 인쇄하거나 PDF로 저장할 수 있습니다.",
+      "バレンタインのプリントを無料で印刷。ハートのビンゴ、英単語探し、迷路、解答付き算数プリントをA4印刷またはPDF保存できます。登録不要です。",
+      "Pack gratuito de San Valentín: bingo de corazones, sopa de letras en inglés, laberintos y fichas de matemáticas con respuestas. Imprime en A4 o guarda en PDF, sin cuenta.",
+    ],
+    intro: [
+      "For the classroom party or a quiet February afternoon: a Valentine bingo where every card shuffles the same 24 sweet words, a word search for early finishers, and math worksheets with answer keys. Edit the bingo words below to add your class names before printing.",
+      "교실 파티나 조용한 2월 오후에 쓰기 좋은 묶음입니다. 같은 단어 24개가 장마다 다르게 섞이는 발렌타인 빙고, 먼저 끝낸 아이를 위한 영어 단어찾기, 정답지 있는 수학 문제지를 모았습니다. 인쇄 전에 아래 빙고 단어를 반 친구들 이름으로 바꿔 보세요.",
+      "クラスのパーティーや静かな2月の午後に。同じ24語がシートごとに違う並びになるバレンタインビンゴ、早く終わった子向けの英単語探し、解答付き算数プリントを用意しました。印刷前にビンゴの言葉をクラスの名前にも変えられます。",
+      "Para la fiesta del aula o una tarde tranquila de febrero: un bingo de San Valentín donde cada cartón mezcla las mismas 24 palabras dulces, una sopa de letras y fichas de matemáticas con respuestas. Edita las palabras con los nombres de tu clase antes de imprimir.",
+    ],
+    words: {
+      en: ["heart", "love", "chocolate", "rose", "card", "candy", "cupid", "friend", "sweet", "pink", "red", "gift", "hug", "kiss", "flower", "valentine", "party", "cookie", "ribbon", "smile", "kind", "happy", "february", "letter"],
+      ko: ["하트", "사랑", "초콜릿", "장미", "카드", "사탕", "큐피드", "친구", "달콤함", "분홍", "빨강", "선물", "포옹", "뽀뽀", "꽃", "발렌타인", "파티", "쿠키", "리본", "미소", "친절", "행복", "2월", "편지"],
+      ja: ["ハート", "愛", "チョコレート", "バラ", "カード", "キャンディ", "キューピッド", "友達", "甘い", "ピンク", "赤", "プレゼント", "ハグ", "キス", "花", "バレンタイン", "パーティー", "クッキー", "リボン", "笑顔", "優しい", "幸せ", "2月", "手紙"],
+      es: ["corazón", "amor", "chocolate", "rosa", "tarjeta", "caramelo", "Cupido", "amigo", "dulce", "rosa claro", "rojo", "regalo", "abrazo", "beso", "flor", "valentín", "fiesta", "galleta", "lazo", "sonrisa", "amable", "feliz", "febrero", "carta"],
+    },
+    activities: [
+      "bingo/food/",
+      "word-search/desserts-lunch/",
+      "maze/easy/",
+      "maze/medium/",
+      "math/add-5/",
+      "math/subtract-5/",
+    ],
+  },
+  {
     id: "lunar-new-year",
     // Seollal moves with the lunar calendar (late Jan to mid Feb); the
     // window covers the usual preparation and holiday weeks.

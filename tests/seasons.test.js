@@ -7,7 +7,7 @@ import { bingo, wordsearch } from "../src/logic.js";
 test("season packs have playable bingo and word searches in every locale", () => {
   assert.deepEqual(
     seasons.map((season) => season.id),
-    ["christmas", "winter-break", "lunar-new-year", "back-to-school"],
+    ["christmas", "winter-break", "valentine", "lunar-new-year", "back-to-school"],
   );
   for (const season of seasons) {
     for (const field of ["name", "title", "desc", "intro"])
@@ -34,7 +34,8 @@ test("season windows select the pack for the date, including wrap ranges", () =>
   assert.equal(currentSeasonId(seasons, at(11, 19)), null);
   assert.equal(currentSeasonId(seasons, at(12, 28)), "winter-break");
   assert.equal(currentSeasonId(seasons, at(1, 20)), "winter-break");
-  assert.equal(currentSeasonId(seasons, at(2, 10)), "lunar-new-year");
+  assert.equal(currentSeasonId(seasons, at(2, 10)), "valentine");
+  assert.equal(currentSeasonId(seasons, at(2, 17)), "lunar-new-year");
   assert.equal(currentSeasonId(seasons, at(3, 2)), "back-to-school");
   assert.equal(currentSeasonId(seasons, at(9, 1)), "back-to-school");
   assert.equal(currentSeasonId(seasons, at(6, 15)), null);
