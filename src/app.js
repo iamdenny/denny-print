@@ -161,6 +161,17 @@ $("#share").addEventListener("click", async () => {
   });
   const url = new URL(location.href);
   url.hash = params.toString();
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: $("#title").value, url: url.href });
+      status.textContent = t(
+        "Share sheet opened. Your title and words are included in this link.",
+      );
+      return;
+    } catch (error) {
+      if (error?.name === "AbortError") return;
+    }
+  }
   try {
     await navigator.clipboard.writeText(url.href);
     status.textContent = t(

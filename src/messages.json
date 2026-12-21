@@ -437,6 +437,12 @@
     "ja": "コピーしました。リンクにはタイトルと単語が含まれます。",
     "es": "Enlace copiado. Incluye el título y las palabras."
   },
+  "Share sheet opened. Your title and words are included in this link.": {
+    "en": "Share sheet opened. Your title and words are included in this link.",
+    "ko": "공유 창을 열었습니다. 링크에는 제목과 단어가 포함됩니다.",
+    "ja": "共有画面を開きました。リンクにはタイトルと単語が含まれます。",
+    "es": "Se abrió la opción de compartir. Incluye el título y las palabras."
+  },
   "Copy this link: ": {
     "en": "Copy this link: ",
     "ko": "이 링크를 복사하세요: ",
