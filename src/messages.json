@@ -2860,5 +2860,11 @@
     "ko": "이 팩의 영어 단어 {n}개를 12 × 12 격자에서 찾으세요. 정답지는 따로 인쇄할 수 있습니다.",
     "ja": "このパックの英単語{n}個を12 × 12のマスから探しましょう。解答は別に印刷できます。",
     "es": "Encuentra {n} palabras en inglés de este pack en una cuadrícula de 12 × 12, con la clave de respuestas por separado."
+  },
+  "Frequently asked questions": {
+    "en": "Frequently asked questions",
+    "ko": "자주 묻는 질문",
+    "ja": "よくある質問",
+    "es": "Preguntas frecuentes"
   }
 }

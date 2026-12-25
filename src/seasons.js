@@ -145,6 +145,32 @@ export const seasons = [
       "韓服、トック、凧揚げ、ユンノリなど旧正月の言葉をまとめたプリントです。下で家族の人数分のビンゴを作り、餃子ができる間は迷路で遊びましょう。算数プリントは解答を別に印刷して一緒に確認できます。",
       "Palabras del Seollal y el Año Nuevo Lunar —hanbok, tteokguk, cometas y yut nori— en un solo pack. Crea un bingo para cada familiar y entretén a los pequeños con un laberinto. Las fichas de matemáticas incluyen la clave de respuestas por separado.",
     ],
+    faq: [
+      [
+        ["Can I print a different bingo card for every player?", "Yes. The same 24 Seollal words shuffle into a different card on each sheet, so a whole class or family can play together. Choose how many sheets you need above and print them on A4 or save them as PDF."],
+        ["Do I need an account or email to print these worksheets?", "No. There is no sign-up and no email form — edit the words if you like, then print right away or save a PDF for Lunar New Year week."],
+        ["What is included in this Lunar New Year pack?", "Seollal bingo cards, an English word search with a separate answer key, mazes, and math worksheets with answer keys. The bingo words are editable, so you can swap in your class names or family words before printing."],
+        ["Are these Korean Seollal words or generic Lunar New Year words?", "They are Seollal words: hanbok, tteokguk, yut nori, kite flying and the New Year bow, in English, Korean, Japanese and Spanish versions of the same pack."],
+      ],
+      [
+        ["참가자마다 다른 설날 빙고판을 인쇄할 수 있나요?", "네. 같은 설날 단어 24개가 장마다 다르게 섞여 반 전체나 가족이 함께할 수 있습니다. 위에서 필요한 장수를 고르고 A4로 인쇄하거나 PDF로 저장하세요."],
+        ["인쇄하려면 가입이나 이메일 입력이 필요한가요?", "아니요. 가입도 이메일 입력도 없이 단어를 고친 뒤 바로 인쇄하거나, 설날 주간에 쓸 수 있게 PDF로 저장하면 됩니다."],
+        ["설날 팩에는 무엇이 들어 있나요?", "설날 빙고판, 정답지를 따로 인쇄하는 영어 단어찾기, 미로, 정답지 있는 수학 문제지가 들어 있습니다. 빙고 단어는 반 친구 이름이나 가족 단어로 바꿔 인쇄할 수 있습니다."],
+        ["중국식 설 단어가 아니라 한국 설날 단어인가요?", "네. 한복, 떡국, 윷놀이, 연날리기, 세배처럼 한국 설날 단어를 모았고, 같은 팩을 한국어·영어·일본어·스페인어로 쓸 수 있습니다."],
+      ],
+      [
+        ["参加者ごとに違うビンゴカードを印刷できますか？", "はい。同じ24語がシートごとに違う並びになるので、クラス全員や家族で一緒に遊べます。上の画面で枚数を選び、A4印刷またはPDF保存してください。"],
+        ["印刷に登録やメールアドレスは必要ですか？", "不要です。登録もメール入力もなく、言葉を編集してすぐ印刷したり、旧正月の週用にPDF保存したりできます。"],
+        ["この旧正月パックには何が入っていますか？", "ビンゴ、解答を別に印刷できる英単語探し、迷路、解答付き算数プリントです。ビンゴの言葉はクラスの名前などに変えて印刷できます。"],
+        ["韓国のソルラルの言葉ですか？", "はい。韓服、トック、ユンノリ、凧揚げ、お辞儀など韓国の旧正月の言葉を集め、同じパックを日本語・韓国語・英語・スペイン語で使えます。"],
+      ],
+      [
+        ["¿Puedo imprimir un cartón de bingo distinto para cada jugador?", "Sí. Las mismas 24 palabras de Seollal se mezclan distinto en cada hoja, así que toda la clase o la familia puede jugar junta. Elige cuántas hojas necesitas e imprímelas en A4 o guárdalas en PDF."],
+        ["¿Necesito una cuenta o un correo para imprimir?", "No. No hay registro ni formulario de correo: edita las palabras si quieres e imprime al momento o guarda un PDF para la semana del Año Nuevo Lunar."],
+        ["¿Qué incluye este pack del Año Nuevo Lunar?", "Bingo de Seollal, una sopa de letras en inglés con clave de respuestas separada, laberintos y fichas de matemáticas con respuestas. Las palabras del bingo se pueden editar con nombres de tu clase o familia."],
+        ["¿Son palabras coreanas de Seollal?", "Sí: hanbok, tteokguk, yut nori, cometas y la reverencia de Año Nuevo, en versiones en español, coreano, inglés y japonés del mismo pack."],
+      ],
+    ],
     words: {
       en: ["seollal", "hanbok", "tteokguk", "dumpling", "kite", "yut nori", "bow", "family", "fortune", "luck", "health", "happiness", "spring", "moon", "lantern", "dragon", "rice cake", "soup", "gift", "calendar", "reunion", "traditional", "new year", "ancestor"],
       ko: ["설날", "한복", "떡국", "만두", "연날리기", "윷놀이", "세배", "가족", "복", "행운", "건강", "행복", "봄", "달", "등불", "용", "떡", "국", "선물", "달력", "모임", "전통", "새해", "조상"],

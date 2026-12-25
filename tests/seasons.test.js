@@ -23,6 +23,13 @@ test("season packs have playable bingo and word searches in every locale", () =>
     for (const seed of [1, 42, 2026])
       assert.equal(wordsearch(wsWords, seed).placements.length, wsWords.length);
     assert.ok(season.activities.length >= 4);
+    if (season.faq) {
+      assert.equal(season.faq.length, 4, `${season.id} faq locales`);
+      for (const list of season.faq) {
+        assert.ok(list.length >= 3, `${season.id} faq count`);
+        for (const [q, a] of list) assert.ok(q && a, `${season.id} faq pair`);
+      }
+    }
     for (const [start, end] of season.windows)
       for (const md of [start, end]) assert.match(md, /^\d{2}-\d{2}$/);
   }

@@ -249,6 +249,7 @@ function frame(
   content,
   preset = null,
   alternates = langs,
+  extraGraph = [],
 ) {
   const t = trans(lang),
     u = url(lang, path),
@@ -286,6 +287,7 @@ function frame(
       ],
     },
   ];
+  graph.push(...extraGraph);
   if (preset)
     graph.push({
       "@type": "WebApplication",
@@ -315,12 +317,13 @@ async function emit(
   content,
   preset = null,
   alternates = langs,
+  extraGraph = [],
 ) {
   const dir = "dist" + local(lang, path);
   await mkdir(dir, { recursive: true });
   await writeFile(
     dir + "index.html",
-    frame(lang, path, title, desc, content, preset, alternates),
+    frame(lang, path, title, desc, content, preset, alternates, extraGraph),
   );
   pages.push({ lang, path, title, url: url(lang, path), alternates });
 }
@@ -382,9 +385,19 @@ function seasonContent(lang, season, items, cards) {
         .filter(Boolean)
         .map((p) => ({ href: local(lang, p.path), title: p.title, desc: p.desc })),
     ],
-    otherSeasons = seasons.filter((other) => other.id !== season.id);
+    otherSeasons = seasons.filter((other) => other.id !== season.id),
+    faq = season.faq?.[i] || [],
+    faqHtml = faq.length
+      ? `<h2>${t("Frequently asked questions")}</h2>${faq
+          .map(
+            ([q, a]) =>
+              `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`,
+          )
+          .join("")}`
+      : "";
   return {
     preset,
+    faq,
     html:
       `<section class="hero"><p class="eyebrow">${t("Season packs")} · ${esc(season.name[i])}</p><h1>${esc(season.title[i])}</h1><p class="lead">${esc(season.desc[i])}</p></section>` +
       tool(s.slug, t, preset) +
@@ -393,7 +406,7 @@ function seasonContent(lang, season, items, cards) {
           (card) =>
             `<article class="card"><h3><a href="${esc(card.href)}">${esc(card.title)}</a></h3><p>${esc(card.desc)}</p></article>`,
         )
-        .join("")}</div><h2>${t("Word list")}</h2><ul class="word-catalog">${season.words[lang].map((word) => `<li>${esc(word)}</li>`).join("")}</ul><h2>${t("How it works")}</h2><p>${t(printHow)}</p><p>${t(bingoHow)}</p><h2>${t("More season packs")}</h2>${cards(
+        .join("")}</div><h2>${t("Word list")}</h2><ul class="word-catalog">${season.words[lang].map((word) => `<li>${esc(word)}</li>`).join("")}</ul><h2>${t("How it works")}</h2><p>${t(printHow)}</p><p>${t(bingoHow)}</p>${faqHtml}<h2>${t("More season packs")}</h2>${cards(
         otherSeasons.map((other) => ({
           path: `seasons/${other.id}/`,
           title: other.title[i],
@@ -436,7 +449,7 @@ for (const lang of langs) {
     );
   if (s.slug === "print")
     for (const season of seasons) {
-      const { preset, html } = seasonContent(lang, season, items, cards);
+      const { preset, html, faq } = seasonContent(lang, season, items, cards);
       await emit(
         lang,
         `seasons/${season.id}/`,
@@ -444,6 +457,21 @@ for (const lang of langs) {
         season.desc[langs.indexOf(lang)],
         html,
         preset,
+        langs,
+        faq.length
+          ? [
+              {
+                "@type": "FAQPage",
+                "@id": url(lang, `seasons/${season.id}/`) + "#faq",
+                inLanguage: lang,
+                mainEntity: faq.map(([q, a]) => ({
+                  "@type": "Question",
+                  name: q,
+                  acceptedAnswer: { "@type": "Answer", text: a },
+                })),
+              },
+            ]
+          : [],
       );
     }
   await emit(
